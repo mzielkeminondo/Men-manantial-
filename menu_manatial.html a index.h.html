@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú — Manantial de Fuego</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Josefin+Sans:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a4f6e; --teal: #0e7490; --aqua: #0891b2; --warm: #ea580c;
+    --gold: #b45309; --bg: #f8f5ef; --card: #ffffff; --dark: #0d1f2d;
+    --body-text: #1e293b; --desc-text: #475569; --muted: #64748b; --border: #e2d9c8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background-color: var(--bg); color: var(--body-text); font-family: 'Josefin Sans', sans-serif; overflow-x: hidden; }
+
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, var(--dark) 0%, #0a3d5c 60%, #0e5f82 100%);
+    min-height: 320px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 60px 20px 50px; overflow: hidden;
+  }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: #67e8f9; margin-bottom: 14px; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(52px, 10vw, 88px); font-weight: 900; line-height: 0.9; color: #f8f5ef; letter-spacing: -2px; }
+  .hero-title em { font-style: italic; color: #fbbf24; }
+  .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: #cbd5e1; margin-top: 16px; letter-spacing: 1px; }
+  .hero-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: rgba(203,213,225,0.7); margin-top: 6px; }
+  .hero-divider { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, #fbbf24, transparent); margin: 22px auto 0; }
+
+  .nav-tabs { position: sticky; top: 0; z-index: 100; background: var(--dark); border-bottom: 2px solid var(--aqua); padding: 0 16px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs-inner { display: inline-flex; min-width: 100%; justify-content: center; }
+  .tab-btn { background: none; border: none; color: #94a3b8; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 16px 18px; cursor: pointer; transition: all 0.25s; position: relative; white-space: nowrap; }
+  .tab-btn::after { content: ''; position: absolute; bottom: 0; left: 50%; right: 50%; height: 2px; background: #67e8f9; transition: all 0.25s; }
+  .tab-btn:hover { color: #e2e8f0; }
+  .tab-btn.active { color: #f8f5ef; }
+  .tab-btn.active::after { left: 0; right: 0; }
+
+  .section { display: none; max-width: 900px; margin: 0 auto; padding: 48px 20px 80px; animation: fadeIn 0.35s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-header { text-align: center; margin-bottom: 44px; }
+  .section-icon { font-size: 34px; margin-bottom: 10px; display: block; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 6vw, 46px); font-weight: 700; color: var(--dark); line-height: 1.1; }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--muted); margin-top: 8px; }
+
+  .category { margin-bottom: 48px; }
+  .category-label { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--aqua); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; font-weight: 600; }
+  .category-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 13px; }
+  .item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; transition: all 0.22s; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .item::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: transparent; transition: background 0.22s; border-radius: 12px 0 0 12px; }
+  .item:hover { border-color: #bae6fd; box-shadow: 0 4px 14px rgba(8,145,178,0.12); transform: translateY(-2px); }
+  .item:hover::before { background: var(--aqua); }
+  .item-featured { background: linear-gradient(135deg, #fffbeb, #f0f9ff); border-color: #fcd34d; grid-column: 1 / -1; }
+  .item-featured .item-name { font-size: 15px; color: #92400e; }
+  .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+  .item-name { font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 13.5px; color: var(--dark); line-height: 1.3; }
+  .item-price { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); white-space: nowrap; font-weight: 700; }
+  .item-desc { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--desc-text); line-height: 1.55; font-style: italic; }
+
+  .item-tag { display: inline-block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 3px 8px; border-radius: 20px; margin-top: 8px; font-family: 'Josefin Sans', sans-serif; font-weight: 600; }
+  .tag-popular { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+  .tag-new { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+  .tag-veg { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .tag-kids { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+  .tag-premium { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+
+  .drinks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .drink-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; transition: all 0.22s; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .drink-item:hover { border-color: #fcd34d; box-shadow: 0 4px 12px rgba(180,83,9,0.1); transform: translateY(-1px); }
+  .drink-name { font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 13px; color: var(--dark); margin-bottom: 4px; }
+  .drink-desc { font-family: 'Cormorant Garamond', serif; font-size: 13.5px; color: var(--desc-text); font-style: italic; line-height: 1.45; }
+
+  .note-box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 20px 24px; margin-top: 36px; text-align: center; }
+  .note-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: #0e4f6a; line-height: 1.75; }
+
+  .menu-footer { text-align: center; padding: 36px 20px 56px; border-top: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
+  .menu-footer p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .items-grid { grid-template-columns: 1fr; }
+    .drinks-grid { grid-template-columns: 1fr 1fr; }
+    .tab-btn { padding: 14px 12px; font-size: 10px; letter-spacing: 1.5px; }
+    .nav-tabs-inner { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Valparaíso · Tijuana · Aguas Termales</p>
+  <h1 class="hero-title">🔥 <em>Manantial de Fuego</em></h1>
+  <p class="hero-subtitle">Cocina de mar · Barra tropical · Vista a la ciudad</p>
+  <p class="hero-tagline">Donde el manantial y el fuego se encuentran con el mar</p>
+  <div class="hero-divider"></div>
+</div>
+
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="showSection('desayunos',this)">☀️ Desayunos</button>
+    <button class="tab-btn" onclick="showSection('mariscos',this)">🦪 Mariscos</button>
+    <button class="tab-btn" onclick="showSection('tacos',this)">🌮 Tacos</button>
+    <button class="tab-btn" onclick="showSection('comfort',this)">🍔 Comfort</button>
+    <button class="tab-btn" onclick="showSection('bebidas',this)">🍹 Bebidas</button>
+    <button class="tab-btn" onclick="showSection('snacks',this)">🍟 Snacks</button>
+    <button class="tab-btn" onclick="showSection('caldos',this)">🍲 Caldos</button>
+  </div>
+</nav>
+
+<!-- ══════════════════ DESAYUNOS ══════════════════ -->
+<section class="section active" id="desayunos">
+  <div class="section-header">
+    <span class="section-icon">☀️</span>
+    <h2 class="section-title">Buenos <em>Días</em></h2>
+    <p class="section-desc">Desde las 6:00 am · 🌊 Los mariscos también se sirven desde temprano</p>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Mexicanos Clásicos</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Chilaquiles Caseros de la Casa *</span><span class="item-price">$130</span></div>
+        <p class="item-desc">Tortilla de maíz cortada a mano y frita al momento · salsa a elegir: verde tomatillo · roja guajillo · mole negro · gratinados con queso Oaxaca fundido · crema, cebolla morada, cilantro · <strong>Extras:</strong> huevo +$20 · pollo +$30 · arrachera +$50</p>
+        <span class="item-tag tag-popular">⭐ Estrella de la casa</span>
+        <span class="item-tag tag-new">🧀 Queso gratinado</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Huevos Rancheros *</span><span class="item-price">$110</span></div>
+        <p class="item-desc">Huevos estrellados sobre tortillas doradas y crujientes, bañados en salsa ranchera casera de jitomate asado · color, aroma y sabor desde la primera mordida *</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Machaca con Huevo *</span><span class="item-price">$125</span></div>
+        <p class="item-desc">Carne seca de res deshebrada y salteada con huevo revuelto, chile verde, cebolla y jitomate · desayuno contundente lleno de sabor norteño *</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Huevos a la Mexicana *</span><span class="item-price">$95</span></div>
+        <p class="item-desc">Huevos revueltos con jitomate, cebolla y chile serrano salteados en aceite · sencillos, frescos y perfectos para comenzar el día *</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Enfrijoladas *</span><span class="item-price">$115</span></div>
+        <p class="item-desc">Tortillas suaves envueltas en una cremosa salsa de frijol negro, cubiertas de crema, cebolla morada y queso · a elegir: con pollo deshebrado jugoso o queso Oaxaca fundido *</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Omelettes</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Omelette de Espinaca y Queso *</span><span class="item-price">$110</span></div>
+        <p class="item-desc">Omelette esponjoso relleno de espinaca fresca, champiñones salteados en mantequilla y queso manchego fundido · ligero pero satisfactorio *</p>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Omelette Vegetariano *</span><span class="item-price">$105</span></div>
+        <p class="item-desc">Huevo batido relleno de una mezcla colorida de pimiento morrón, cebolla, jitomate, champiñones y queso Oaxaca que se derrite al centro · fresco, nutritivo y muy sabroso *</p>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Omelette de Rajas con Crema *</span><span class="item-price">$115</span></div>
+        <p class="item-desc">Omelette relleno de rajas de chile poblano asado, bañadas en crema y envueltas en queso Oaxaca fundido · sabor mexicano clásico en cada bocado *</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Omelette de Camarón *</span><span class="item-price">$145</span></div>
+        <p class="item-desc">Omelette esponjoso relleno de camarones frescos salteados con ajo dorado, cebolla, chile serrano y queso manchego fundido · el mar en el desayuno *</p>
+        <span class="item-tag tag-new">✦ Del mar a la sartén</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Omelette de Chicharrón Prensado *</span><span class="item-price">$120</span></div>
+        <p class="item-desc">Omelette jugoso relleno de chicharrón prensado guisado en salsa verde tatemada, cebolla y queso · contundente, sabroso y muy antojoso *</p>
+        <span class="item-tag tag-popular">⭐ Contundente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Desayunos Ligeros</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Açaí Bowl</span><span class="item-price">$135</span></div>
+        <p class="item-desc">Bowl de açaí cremoso y helado, cubierto de granola artesanal crujiente, plátano, fresas frescas, miel de abeja y semillas de chía · energizante y delicioso desde la primera cucharada</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Avocado Toast Manantial de Fuego</span><span class="item-price">$115</span></div>
+        <p class="item-desc">Pan artesanal tostado y crujiente, untado con aguacate cremoso, coronado con un huevo pochado de yema suave, hojuelas de chile, limón y semillas · simple, elegante y muy satisfactorio</p>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Bowl de Yogurt Griego</span><span class="item-price">$95</span></div>
+        <p class="item-desc">Yogurt natural cremoso en capas con granola artesanal, frutas frescas de temporada, un hilo de miel de abeja y nueces tostadas · fresco, ligero y lleno de textura</p>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Hotcakes de Avena</span><span class="item-price">$105</span></div>
+        <p class="item-desc">Tres hotcakes esponjosos de avena, acompañados de frutas frescas de temporada, mantequilla de almendra y miel de agave · dulces, nutritivos y reconfortantes</p>
+        <span class="item-tag tag-kids">👶 Aptos para niños</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ensalada de Frutas Tropicales</span><span class="item-price">$85</span></div>
+        <p class="item-desc">Explosión tropical de mango, piña, papaya, fresa, kiwi y uva, rociada con jugo de naranja natural exprimido, miel de agave y menta fresca · fresca, colorida y llena de vida</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ensalada Verde con Limón</span><span class="item-price">$95</span></div>
+        <p class="item-desc">Cama de espinaca baby y arúgula fresca, pepino en rodajas, aguacate cremoso, tomate cherry y semillas tostadas · bañada en aderezo de limón y aceite de oliva virgen extra · ligera y llena de sabor</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ensalada de Nopal con Queso Fresco</span><span class="item-price">$90</span></div>
+        <p class="item-desc">Nopal asado a la plancha con jitomate, cebolla, cilantro fresco, queso fresco desmoronado y chile serrano · rociado con limón · mexicana de corazón, fresca y nutritiva</p>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Extras & Guarniciones</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Frijoles de Olla o Refritos</span><span class="item-price">$35</span></div>
+        <p class="item-desc">A elegir · cremosos y caseros</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Papas Campesinas</span><span class="item-price">$45</span></div>
+        <p class="item-desc">Papa en cubos, pimiento, cebolla, ajo · doradas a la plancha</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Verduras al Vapor</span><span class="item-price">$40</span></div>
+        <p class="item-desc">Calabaza, ejotes, zanahoria, brócoli · al vapor, ligeritas</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Porción de Queso Fresco</span><span class="item-price">$30</span></div>
+        <p class="item-desc">Queso fresco desmoronado · para acompañar cualquier platillo</p>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Porción de Aguacate</span><span class="item-price">$35</span></div>
+        <p class="item-desc">Medio aguacate rebanado · limón y sal · fresco al momento</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tortillas de Maíz (6 pzas)</span><span class="item-price">$20</span></div>
+        <p class="item-desc">Recién calentadas al comal</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tortillas de Harina (4 pzas)</span><span class="item-price">$20</span></div>
+        <p class="item-desc">Suaves y calientitas</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <p>⭐ Los platillos marcados con <strong>*</strong> incluyen <strong>2 guarniciones a elegir:</strong> frijol de olla · frijol refrito · papas campesinas · verduras al vapor<br>
+    Todos los desayunos se sirven con tortillas de maíz o harina a elegir</p>
+  </div>
+</section>
+
+<!-- ══════════════════ MARISCOS ══════════════════ -->
+<section class="section" id="mariscos">
+  <div class="section-header">
+    <span class="section-icon">🦪</span>
+    <h2 class="section-title">Del <em>Mar</em></h2>
+    <p class="section-desc">Mariscos frescos cada día · Disponible desde las 6:00 am</p>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Mariscos para Comenzar el Día 🌅</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Clamato Mañanero con Ostiones</span><span class="item-price">$160</span></div>
+        <p class="item-desc">Vaso generoso de clamato especiado con 4 ostiones frescos abiertos al momento, camarón, pepino crujiente, chamoy, chile y limón · intenso, fresco y marino · el mejor despertador que existe</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ceviche Mañanero</span><span class="item-price">$130</span></div>
+        <p class="item-desc">Camarón fresco marinado en limón con jitomate, pepino, cilantro, aguacate y un toque de chile · servido bien frío con tostadas de maíz crujientes · fresco como la mañana</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Atún Matutina</span><span class="item-price">$55</span></div>
+        <p class="item-desc">Tostada crujiente con atún fresco, aguacate cremoso, mayo de chipotle ahumada y cebolla morada encurtida · elegante, fresca y llena de sabor desde el primer bocado</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Conchas & Moluscos</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Tabla de Ostiones Surtida (12 pzas)</span><span class="item-price">$380</span></div>
+        <p class="item-desc">Una tabla generosa con 4 ostiones frescos al natural, 4 gratinados con queso y mantequilla de hierbas, y 4 al mojo de ajo dorado · salsas caseras de la casa, limones y tostadas · la experiencia completa para compartir en la mesa</p>
+        <span class="item-tag tag-premium">✦ Premium</span>
+        <span class="item-tag tag-popular">⭐ Para compartir</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ostiones al Natural (6 pzas)</span><span class="item-price">$170</span></div>
+        <p class="item-desc">Abiertos al momento frente a ti, servidos en su concha con sal marina · acompañados de salsa valentina, limón, mignonette de vinagre con chalotas y salsa verde casera · puros y oceánicos</p>
+        <span class="item-tag tag-premium">✦ Fresco del día</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ostiones Gratinados (6 pzas)</span><span class="item-price">$195</span></div>
+        <p class="item-desc">Ostiones frescos cubiertos de queso manchego fundido, mantequilla de hierbas aromáticas y pan molido tostado · gratinados al momento hasta quedar dorados y burbujeantes · irresistibles</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ostiones al Mojo de Ajo (6 pzas)</span><span class="item-price">$190</span></div>
+        <p class="item-desc">Ostiones jugosos bañados en mantequilla derretida con ajo dorado, vino blanco, perejil fresco y un toque de limón · servidos con pan artesanal para mojar la salsa hasta la última gota</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ostiones Rockefeller (6 pzas)</span><span class="item-price">$200</span></div>
+        <p class="item-desc">Ostiones rellenos de espinaca salteada, tocino crujiente y parmesano, cubiertos de béchamel ligera y gratinados al horno · un clásico francés con alma de mar</p>
+        <span class="item-tag tag-new">✦ Nuevo</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Patas de Mula al Natural (6 pzas)</span><span class="item-price">$175</span></div>
+        <p class="item-desc">Abiertas al momento, con su jugo natural intacto · servidas con salsa valentina, limón y cebolla · sabor marino intenso y profundo para los que de verdad las disfrutan</p>
+        <span class="item-tag tag-premium">✦ Fresco del día</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Patas de Mula Gratinadas (6 pzas)</span><span class="item-price">$195</span></div>
+        <p class="item-desc">Patas de mula frescas cubiertas de queso manchego fundido, mantequilla de ajo y pan molido crujiente · gratinadas al momento hasta quedar doradas y humeantes</p>
+      </div>
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Conchas Gratinadas Surtidas (8 pzas)</span><span class="item-price">$290</span></div>
+        <p class="item-desc">Tabla generosa de conchas surtidas: chocolata, pata de mula y almeja reina · a elegir: gratinadas con mantequilla de ajo y queso, o al chipotle ahumado · para compartir y disfrutar en buena compañía</p>
+        <span class="item-tag tag-popular">⭐ La mesa siempre pide</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Almejas al Vapor (6 pzas)</span><span class="item-price">$175</span></div>
+        <p class="item-desc">Almejas vivas cocinadas al vapor en un caldo aromático de ajo, vino blanco, mantequilla y perejil fresco · servidas humeantes con pan artesanal para mojar en ese caldo que no querrás desperdiciar</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Mejillones a la Diabla (6 pzas)</span><span class="item-price">$165</span></div>
+        <p class="item-desc">Mejillones frescos salteados en salsa diabla casera con mantequilla, cebolla y ajo · picantes, jugosos y llenos de carácter · para los que no le huyen al chile</p>
+        <span class="item-tag tag-new">🌶 Picante</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Ceviches & Aguachiles</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ceviche Clásico de Camarón</span><span class="item-price">$150</span></div>
+        <p class="item-desc">Camarón fresco marinado en abundante limón con jitomate, cebolla, cilantro, chile serrano y aguacate cremoso · frío, jugoso y perfectamente balanceado entre lo ácido y lo picante</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ceviche de Pescado Estilo Ensenada</span><span class="item-price">$145</span></div>
+        <p class="item-desc">Filete de pescado blanco del día marinado en limón fresco hasta quedar tierno y jugoso · con pepino crujiente, cebolla morada y chile · puro sabor costero de Baja California</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Ceviche Mixto</span><span class="item-price">$175</span></div>
+        <p class="item-desc">Lo mejor del mar en un solo plato: camarón fresco, pulpo tierno y pescado blanco marinados en limón · con aguacate cremoso, pepino crujiente y jitomate · generoso, fresco y muy satisfactorio</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Aguachile Verde</span><span class="item-price">$160</span></div>
+        <p class="item-desc">Camarón fresco "cocinado" en una salsa intensa de chile serrano y limón recién exprimido · con pepino frío, cebolla morada y aguacate cremoso · picante, ácido y completamente adictivo</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Aguachile Negro</span><span class="item-price">$165</span></div>
+        <p class="item-desc">Camarón fresco en una salsa oscura y profunda de chile negro ahumado con soya · coronado con aguacate cremoso y cebolla morada · complejo, intenso y difícil de olvidar</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Aguachile Rojo</span><span class="item-price">$165</span></div>
+        <p class="item-desc">Camarón fresco bañado en salsa vibrante de chile de árbol y guajillo tostado · con pepino frío, cebolla morada y aguacate · picante con carácter y un fondo cálido y ahumado</p>
+        <span class="item-tag tag-new">✦ Nuevo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Tostadas de Ceviche & Aguachile</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Ceviche de Camarón</span><span class="item-price">$45</span></div>
+        <p class="item-desc">Tostada de maíz crujiente cargada de ceviche fresco de camarón, aguacate cremoso y un chorrito de limón · bocado perfecto, fresco y lleno de textura</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Ceviche de Pescado</span><span class="item-price">$40</span></div>
+        <p class="item-desc">Tostada crujiente con ceviche de pescado blanco estilo Ensenada, pepino frío, cebolla morada y mucho limón · sencilla, fresca y deliciosa</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Ceviche Mixto</span><span class="item-price">$50</span></div>
+        <p class="item-desc">Tostada generosa con ceviche mixto de camarón, pulpo y pescado · aguacate cremoso y pico de gallo fresco · la combinación más completa en un solo bocado</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Aguachile Verde</span><span class="item-price">$45</span></div>
+        <p class="item-desc">Tostada crujiente cubierta de aguachile verde con camarón fresco, pepino frío, cebolla morada y aguacate · picante, ácida y refrescante</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Aguachile Negro</span><span class="item-price">$50</span></div>
+        <p class="item-desc">Tostada con aguachile negro de camarón, profundo y ahumado, coronada con aguacate cremoso · para los que buscan sabores intensos y atrevidos</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Atún</span><span class="item-price">$55</span></div>
+        <p class="item-desc">Tostada crujiente con láminas de atún fresco, mayo de chipotle ahumada, aguacate suave, cebolla crujiente y ajonjolí tostado · elegante y llena de contrastes</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Aguachile de Callo de Hacha</span><span class="item-price">$65</span></div>
+        <p class="item-desc">Tostada crujiente con callo de hacha fresco marinado en aguachile verde · pepino, cebolla morada y aguacate · delicada, fina y con un sabor oceánico que se queda en la memoria</p>
+        <span class="item-tag tag-premium">✦ Premium</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Tostada de Callo de Hacha con Camarón Curtido</span><span class="item-price">$70</span></div>
+        <p class="item-desc">Tostada con callo de hacha fresco y camarón curtido en limón sobre aguachile · pepino, cebolla morada y aguacate cremoso · generosa, elegante y completamente irresistible</p>
+        <span class="item-tag tag-premium">✦ Premium</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Cócteles de Mariscos Frescos</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Cóctel Mixto de Mariscos</span><span class="item-price">$195</span></div>
+        <p class="item-desc">Vaso generoso desbordante de camarón cocido, pulpo tierno, pepino crujiente, jitomate, cebolla, aguacate y clamato especiado · servido bien frío con tostadas · el cóctel más completo de la carta</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Cóctel de Camarón Estilo Sinaloa</span><span class="item-price">$155</span></div>
+        <p class="item-desc">Vaso generoso de camarón cocido en su punto, bañado en clamato sazonado con jitomate, cebolla, pepino y aguacate cremoso · frío, fresco y muy satisfactorio · con tostadas crujientes</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Cóctel de Pulpo</span><span class="item-price">$170</span></div>
+        <p class="item-desc">Pulpo tierno cocido a la perfección, bañado en clamato fresco con jitomate, pepino, cebolla y aguacate cremoso · servido bien frío con tostadas · para los amantes del pulpo</p>
+        <span class="item-tag tag-new">✦ Nuevo</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Vuelve a la Vida</span><span class="item-price">$185</span></div>
+        <p class="item-desc">El cóctel más legendario del mar: camarón, pulpo, ostión y almeja reunidos en un vaso con clamato bien picoso, aguacate y limón · el remedio de los valientes y el antojo de todos</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Cóctel de Callo de Hacha</span><span class="item-price">$195</span></div>
+        <p class="item-desc">Callos de hacha frescos y carnosos en clamato suavemente sazonado, aguacate cremoso, pepino, jitomate, cebolla y limón · servido bien frío con tostadas · delicado, elegante y difícil de olvidar</p>
+        <span class="item-tag tag-premium">✦ Premium</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Cóctel de Callo de Hacha con Camarón</span><span class="item-price">$205</span></div>
+        <p class="item-desc">Callo de hacha fresco y camarón cocido en su punto, bañados en clamato especiado con aguacate, pepino, jitomate y cebolla · vaso generoso bien frío con tostadas · la combinación más fina de la barra</p>
+        <span class="item-tag tag-premium">✦ La combinación más fina</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Platillos para Compartir</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Torre de Mariscos Manantial de Fuego</span><span class="item-price">$680</span></div>
+        <p class="item-desc">La experiencia completa de Manantial de Fuego en una sola mesa: ceviche mixto, aguachile negro, 6 ostiones al natural, conchas gratinadas, camarón cocido, pulpo tierno, tostadas artesanales y todas las salsas de la casa · diseñada para compartir entre 3 y 4 personas · el platillo que define la noche</p>
+        <span class="item-tag tag-premium">✦ El platazo de la mesa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TACOS ══════════════════ -->
+<section class="section" id="tacos">
+  <div class="section-header">
+    <span class="section-icon">🌮</span>
+    <h2 class="section-title">Tacos & <em>Antojitos</em></h2>
+    <p class="section-desc">Tortillas artesanales · Salsas caseras · Tijuana style · Precio por pieza</p>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Tacos de Mar</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Taco de Pescado Estilo Baja</span><span class="item-price">$45</span></div>
+        <p class="item-desc">Filete de pescado rebozado en cerveza fría hasta quedar dorado y crujiente por fuera, suave por dentro · con col morada fresca, crema de chipotle ahumada, pico de gallo y limón · el taco que puso a Baja California en el mapa</p>
+        <span class="item-tag tag-popular">⭐ Ícono de la carta</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco de Camarón Empanizado</span><span class="item-price">$48</span></div>
+        <p class="item-desc">Camarón empanizado crujiente y dorado, con col fresca, salsa chipotle ahumada, aguacate suave y pico de gallo · textura y sabor en cada mordida</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco de Camarón a la Diabla</span><span class="item-price">$48</span></div>
+        <p class="item-desc">Camarón jugoso salteado en salsa diabla casera bien picante, con cebolla, cilantro fresco, aguacate cremoso y limón · para los que quieren fuego en cada taco</p>
+        <span class="item-tag tag-new">🌶 Picante</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco de Pulpo al Olivo</span><span class="item-price">$55</span></div>
+        <p class="item-desc">Pulpo tierno salteado en aceite de oliva con ajo dorado y chile de árbol · coronado con cebolla morada encurtida, cilantro fresco y aguacate cremoso · sofisticado, diferente y muy sabroso</p>
+        <span class="item-tag tag-new">✦ Nuevo</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco Gobernador</span><span class="item-price">$50</span></div>
+        <p class="item-desc">Camarón salteado con chile verde y queso fundido, envuelto en tortilla caliente y cubierto de crema · jugoso, cremoso y completamente antojoso · un clásico que nunca falla</p>
+        <span class="item-tag tag-popular">⭐ Clásico Sinaloense</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Tacos de Tierra</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Taco de Arrachera</span><span class="item-price">$60</span></div>
+        <p class="item-desc">Arrachera de res marinada y asada al carbón hasta quedar jugosa con los bordes levemente caramelizados · con cebolla asada, guacamole fresco, cilantro y la salsa negra de la casa · el taco de tierra que se roba la atención</p>
+        <span class="item-tag tag-premium">✦ El taco de tierra más pedido</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Quesabirria</span><span class="item-price">$52</span></div>
+        <p class="item-desc">Tortilla dorada con birria de res jugosa y queso Oaxaca fundido que se estira al jalarlo · con cebolla blanca, cilantro fresco y un tazón de consomé caliente y aromático para mojar · el abrazo perfecto para los días fríos</p>
+        <span class="item-tag tag-popular">⭐ Rey del invierno</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco de Pollo al Pastor</span><span class="item-price">$40</span></div>
+        <p class="item-desc">Pollo marinado en adobo de chiles y especias, cocinado lentamente con piña caramelizada · con cebolla, cilantro y salsa verde o roja a elegir · dulce, especiado y muy jugoso</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco de Pollo a la Plancha</span><span class="item-price">$42</span></div>
+        <p class="item-desc">Pollo marinado en achiote y naranja, asado a la plancha hasta quedar dorado y jugoso · con cebolla, cilantro y aguacate cremoso · colorido, aromático y sabroso</p>
+        <span class="item-tag tag-popular">⭐ Para los que no comen mar</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Antojitos</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Quesadilla de Mariscos</span><span class="item-price">$145</span></div>
+        <p class="item-desc">Tortilla de maíz rellena de camarón y pulpo salteados con queso Oaxaca que se derrite y estira, chile poblano y crema · jugosa, cremosa y llena de mar</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Quesadilla de Camarón Enchilado</span><span class="item-price">$150</span></div>
+        <p class="item-desc">Tortilla de maíz rellena de camarón en salsa roja de chile guajillo y ancho tostados, queso Oaxaca fundido y crema fresca · intensa, picosa y completamente adictiva</p>
+        <span class="item-tag tag-popular">⭐ Picosa y adictiva</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Quesadilla de Camarón al Ajillo</span><span class="item-price">$150</span></div>
+        <p class="item-desc">Tortilla de maíz rellena de camarón salteado en mantequilla con ajo dorado y chile de árbol, fundida con queso Oaxaca · sencilla en apariencia, extraordinaria en sabor</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Quesadilla de Pulpo al Ajillo</span><span class="item-price">$160</span></div>
+        <p class="item-desc">Tortilla de maíz azul rellena de pulpo tierno al ajillo con ajo, epazote fresco y chile de árbol, fundida con queso Oaxaca · la quesadilla más especial de la carta · diferente, memorable y deliciosa</p>
+        <span class="item-tag tag-premium">✦ La más especial</span>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="category">
+    <div class="category-label">Tacos de Chile California</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Taco California de Arrachera</span><span class="item-price">$65</span></div>
+        <p class="item-desc">Tortilla untada con chile california adobado y tostado, cubierta de arrachera al carbón en tiras jugosas, cebolla asada, cilantro y guacamole fresco · el chile da profundidad, la arrachera da carácter</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco California de Camarón</span><span class="item-price">$58</span></div>
+        <p class="item-desc">Tortilla con base de chile california adobado, cubierta de camarón al ajillo con ajo dorado y mantequilla, cebolla morada, cilantro y aguacate cremoso · el encuentro perfecto entre el mar y el campo</p>
+        <span class="item-tag tag-new">✦ Mar & tierra</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco California de Pollo</span><span class="item-price">$50</span></div>
+        <p class="item-desc">Tortilla con base de chile california, cubierta de pollo deshebrado jugoso adobado en especias, crema fresca, queso y cebolla · reconfortante, intenso y lleno de sabor</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Taco California de Pescado</span><span class="item-price">$52</span></div>
+        <p class="item-desc">Tortilla con base de chile california adobado, filete de pescado a la plancha, col morada fresca y crema de chipotle ahumada · el sabor de Baja California en cada mordida</p>
+        <span class="item-tag tag-popular">⭐ Baja style</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════ COMFORT ══════════════════ -->
+<section class="section" id="comfort">
+  <div class="section-header">
+    <span class="section-icon">🍔</span>
+    <h2 class="section-title">Comfort <em>Food</em></h2>
+    <p class="section-desc">Para los que quieren algo más contundente</p>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Hamburguesas</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Hamburguesa Baja California</span><span class="item-price">$175</span></div>
+        <p class="item-desc">Hamburguesa de res jugosa coronada con camarón empanizado crujiente, queso manchego fundido, aguacate cremoso, mayo de chipotle ahumada y cebolla morada caramelizada · servida en pan brioche artesanal con papas doradas · tierra y mar en un solo bocado</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Hamburguesa Clásica</span><span class="item-price">$145</span></div>
+        <p class="item-desc">Hamburguesa de res jugosa con queso americano fundido, lechuga fresca, jitomate, pepinillo, cebolla, mostaza y catsup · en pan suave con papas doradas · la clásica que nunca decepciona</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Hamburguesa de Pollo Crispy</span><span class="item-price">$150</span></div>
+        <p class="item-desc">Pechuga de pollo empanizada hasta quedar dorada y crujiente por fuera, jugosa por dentro · con col fresca, mayo de chipotle ahumada y curtidos · en pan brioche con papas · crujiente en cada mordida</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Nachos</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Nachos con Arrachera</span><span class="item-price">$195</span></div>
+        <p class="item-desc">Totopos artesanales cubiertos de arrachera en tiras asada al carbón, queso cheddar fundido burbujeante, frijoles, jalapeños, crema, guacamole fresco y pico de gallo · contundentes, generosos y para compartir</p>
+        <span class="item-tag tag-premium">✦ El rey de los nachos</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Nachos con Pollo</span><span class="item-price">$170</span></div>
+        <p class="item-desc">Totopos artesanales con pollo deshebrado jugoso adobado en especias, queso cheddar fundido, frijoles, jalapeños, crema, guacamole y pico de gallo · llenos de sabor y perfectos para compartir</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Nachos de la Casa</span><span class="item-price">$145</span></div>
+        <p class="item-desc">Totopos artesanales crujientes cubiertos de queso cheddar fundido, jalapeños, crema, guacamole fresco y pico de gallo · sencillos, sabrosos y perfectos para botanear</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Sándwiches & Más</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Club Sandwich Manantial de Fuego</span><span class="item-price">$155</span></div>
+        <p class="item-desc">Triple de pan de caja tostado y dorado, relleno de capas de pollo, jamón, tocino crujiente, queso, lechuga fresca, jitomate y aguacate cremoso con mayo · clásico, generoso y muy satisfactorio · con papas doradas</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Club de Atún Fresco</span><span class="item-price">$160</span></div>
+        <p class="item-desc">Atún fresco sellado a la plancha, suave por dentro y dorado por fuera, sobre focaccia tostada con aguacate, lechuga fresca, jitomate y mayo de chipotle ahumada · fresco, elegante y diferente</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Hot Dog Estilo Sonora</span><span class="item-price">$95</span></div>
+        <p class="item-desc">Salchicha de res jugosa envuelta en tocino crujiente, servida en pan brioche suave con frijoles cremosos, crema, catsup, mostaza y mayo · el hot dog que te recuerda por qué los sigues pidiendo</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Alitas de Pollo (8 pzas)</span><span class="item-price">$160</span></div>
+        <p class="item-desc">Ocho alitas doradas y jugosas a elegir: bañadas en BBQ dulce y ahumada, búfalo picante o mojo de ajo con mantequilla · servidas con aderezo ranch o blue cheese para mojar · perfectas con una cerveza bien fría</p>
+        <span class="item-tag tag-popular">⭐ Perfectas con cerveza</span>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="category">
+    <div class="category-label">Menú Infantil 👶</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Quesadilla de Queso (2 pzas)</span><span class="item-price">$75</span></div>
+        <p class="item-desc">Tortilla de flour, queso fundido · con crema y guacamole</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Quesadilla de Pollo (2 pzas)</span><span class="item-price">$90</span></div>
+        <p class="item-desc">Tortilla de flour, pollo deshebrado suave, queso fundido · con crema y guacamole</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Mini Taco de Pollo</span><span class="item-price">$30</span></div>
+        <p class="item-desc">Tortilla chica, pollo suave, queso, crema · sin picante · fácil de comer</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Hotdog Infantil</span><span class="item-price">$75</span></div>
+        <p class="item-desc">Salchicha de res, pan suave, catsup y mostaza · con papas a la francesa</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Fruta con Yogurt</span><span class="item-price">$70</span></div>
+        <p class="item-desc">Fruta de temporada, yogurt natural, granola, miel</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+        <span class="item-tag tag-veg">🌿 Vegetariano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Hamburguesa Infantil</span><span class="item-price">$95</span></div>
+        <p class="item-desc">Mini burger de res o pollo, queso, catsup · pan suave · con papas</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════ BEBIDAS ══════════════════ -->
+<section class="section" id="bebidas">
+  <div class="section-header">
+    <span class="section-icon">🍹</span>
+    <h2 class="section-title">La <em>Barra</em></h2>
+    <p class="section-desc">Cocteles tropicales · Cervezas heladas · Jugos naturales · Probióticos · Mocktails</p>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Clamatos & Cervezas Preparadas</div>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Clamato Termal con Ostión</span><span class="item-price">$120</span></div>
+        <p class="drink-desc">Clamato, camarón, 2 ostiones, pepino, chamoy, chile, limón — la firma de la casa</p>
+        <span class="item-tag tag-popular">⭐ Estrella</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Clamato Preparado Clásico</span><span class="item-price">$75</span></div>
+        <p class="drink-desc">Clamato, camarón, pepino, chamoy, limón, chile piquín</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Michelada Clásica</span><span class="item-price">$85</span></div>
+        <p class="drink-desc">Cerveza, clamato, limón, sal, salsa inglesa, valentina</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Chelada</span><span class="item-price">$65</span></div>
+        <p class="drink-desc">Cerveza con limón y sal · sencilla y perfecta</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">La Rusa</span><span class="item-price">$55</span></div>
+        <p class="drink-desc">Agua mineral bien fría, limón exprimido al momento, sal de grano · clásica de Baja California</p>
+        <span class="item-tag tag-popular">⭐ Clásica de la región</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Bloody Mary</span><span class="item-price">$130</span></div>
+        <p class="drink-desc">Vodka, jugo de tomate especiado, limón, salsa inglesa, tabasco, apio y sal de apio al borde · intenso, picante y reconfortante · el clásico que siempre salva la mañana</p>
+        <span class="item-tag tag-new">✦ Nuevo</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Bloody Mary de Mariscos</span><span class="item-price">$155</span></div>
+        <p class="drink-desc">Bloody Mary clásico elevado con camarón cocido, pepino, aceituna y un ostión al borde del vaso · especiado, marino y completamente irresistible · la versión Azufre del clásico</p>
+        <span class="item-tag tag-new">✦ Firma de la casa</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Cerveza Fría Nacional</span><span class="item-price">$55</span></div>
+        <p class="drink-desc">Pacífico, Corona, Modelo, XX Lager — bien helada</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Cerveza Artesanal del Día</span><span class="item-price">$95</span></div>
+        <p class="drink-desc">Rotación semanal de cervecerías locales de Tijuana y Baja California</p>
+        <span class="item-tag tag-new">✦ Rotación semanal</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Coctelería Tropical — Decorados con Fruta Fresca 🍍</div>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Margarita de Maracuyá</span><span class="item-price">$130</span></div>
+        <p class="drink-desc">Tequila blanco, maracuyá fresco, limón, sal de chile · decorada con rodaja de maracuyá</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Margarita Mango Habanero</span><span class="item-price">$135</span></div>
+        <p class="drink-desc">Tequila, mango fresco, chile habanero, limón, tajín · banderín de mango de decoración</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Paloma Termal</span><span class="item-price">$120</span></div>
+        <p class="drink-desc">Tequila, toronja fresca, limón, sal, agua mineral · rodaja de toronja</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Piña Colada</span><span class="item-price">$125</span></div>
+        <p class="drink-desc">Ron blanco, piña fresca, crema de coco · rodaja de piña y cereza · disponible sin alcohol</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Mojito Tropical</span><span class="item-price">$125</span></div>
+        <p class="drink-desc">Ron blanco, menta, limón, azúcar, agua mineral · ramita de menta y lima</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Destornillador / Cuba Libre</span><span class="item-price">$100</span></div>
+        <p class="drink-desc">Los clásicos de cantina — siempre bien servidos</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Sangría de la Casa</span><span class="item-price">$110</span></div>
+        <p class="drink-desc">Vino tinto, jugo de naranja, limón, frutas frescas, un toque de brandy</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Mezcal — Cocteles Ahumados · Decorados con Fruta Tropical 🌋</div>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Negroni de Mezcal</span><span class="item-price">$155</span></div>
+        <p class="drink-desc">Mezcal ahumado, Campari, vermut dulce · naranja expresada · humo y amargura en equilibrio</p>
+        <span class="item-tag tag-premium">✦ Sofisticado</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Mezcal Sour de Maracuyá</span><span class="item-price">$150</span></div>
+        <p class="drink-desc">Mezcal, maracuyá fresco, limón, miel de agave, clara de huevo · espuma sedosa, fondo ahumado</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Oaxacan Old Fashioned</span><span class="item-price">$160</span></div>
+        <p class="drink-desc">Mezcal, tequila reposado, bitters de naranja, piloncillo · piel de naranja expresada</p>
+        <span class="item-tag tag-premium">✦ Para los que saben</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Mezcal Mule Tropical</span><span class="item-price">$145</span></div>
+        <p class="drink-desc">Mezcal, jengibre fresco, limón, agua mineral, mango · servido en copa de cobre</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Smoky Pepino</span><span class="item-price">$145</span></div>
+        <p class="drink-desc">Mezcal, pepino fresco, chile serrano, limón, sal de chapulín al borde · refrescante y picante</p>
+        <span class="item-tag tag-new">✦ Firma de la barra</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Mezcal Neat</span><span class="item-price">$120</span></div>
+        <p class="drink-desc">Mezcal artesanal de Oaxaca servido solo · naranja con sal de gusano · para los puristas</p>
+        <span class="item-tag tag-premium">✦ Premium</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Jugos Naturales & Detox 🌿</div>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Jugo Verde Detox</span><span class="item-price">$75</span></div>
+        <p class="drink-desc">Pepino, apio, espinaca, limón, jengibre, manzana verde</p>
+        <span class="item-tag tag-veg">🌿 Detox</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Jugo Rojo Antioxidante</span><span class="item-price">$75</span></div>
+        <p class="drink-desc">Betabel, zanahoria, naranja, jengibre, limón · potente y dulce</p>
+        <span class="item-tag tag-veg">🌿 Detox</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Jugo Naranja-Zanahoria</span><span class="item-price">$65</span></div>
+        <p class="drink-desc">Naranja fresca exprimida, zanahoria, jengibre · vitamina C pura</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Jugo Tropical</span><span class="item-price">$70</span></div>
+        <p class="drink-desc">Piña, mango, naranja, maracuyá · energía tropical pura</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Immunity Boost</span><span class="item-price">$80</span></div>
+        <p class="drink-desc">Naranja, limón, jengibre, cúrcuma, pimienta negra · shot de salud</p>
+        <span class="item-tag tag-veg">🌿 Detox</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Jugo de Sandía con Menta</span><span class="item-price">$65</span></div>
+        <p class="drink-desc">Sandía fresca, menta, limón, toque de jengibre · ultrarefrescante</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Green Detox Fuerte</span><span class="item-price">$85</span></div>
+        <p class="drink-desc">Kale, pepino, apio, manzana verde, limón, espirulina · para los valientes</p>
+        <span class="item-tag tag-veg">🌿 Detox</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Jugo de Piña con Coco</span><span class="item-price">$70</span></div>
+        <p class="drink-desc">Piña fresca, agua de coco, limón, pizca de sal · hidratante y tropical</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Agua de Jamaica</span><span class="item-price">$45</span></div>
+        <p class="drink-desc">Flor de jamaica artesanal, ligera en azúcar</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Agua de Horchata</span><span class="item-price">$45</span></div>
+        <p class="drink-desc">Arroz, canela, vainilla — cremosa y natural</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Bebidas Probióticas & Fermentadas</div>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Tepache Artesanal</span><span class="item-price">$55</span></div>
+        <p class="drink-desc">Fermentado de piña con canela y piloncillo · ligeramente efervescente · probiótico natural</p>
+        <span class="item-tag tag-popular">⭐ Enganchador</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Kéfir de Agua Saborizado</span><span class="item-price">$60</span></div>
+        <p class="drink-desc">Limón-jengibre o maracuyá-menta — probiótico, ligero, refrescante</p>
+        <span class="item-tag tag-veg">🌿 Probiótico</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Kombucha del Día</span><span class="item-price">$65</span></div>
+        <p class="drink-desc">Sabor de temporada · fermentada artesanalmente · antioxidante</p>
+        <span class="item-tag tag-veg">🌿 Probiótico</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Agua Mineral con Fruta</span><span class="item-price">$50</span></div>
+        <p class="drink-desc">Pepino-menta / Fresa-albahaca / Limón-jengibre</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Café & Té ☕</div>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Café de Olla</span><span class="item-price">$45</span></div>
+        <p class="drink-desc">Café negro hervido con canela y piloncillo · receta tradicional mexicana · servido en taza de barro</p>
+        <span class="item-tag tag-popular">⭐ Clásico</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Café Americano</span><span class="item-price">$40</span></div>
+        <p class="drink-desc">Café negro solo · caliente o frío</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Café con Leche</span><span class="item-price">$50</span></div>
+        <p class="drink-desc">Espresso con leche caliente · cremoso y reconfortante</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Café Helado</span><span class="item-price">$55</span></div>
+        <p class="drink-desc">Café frío con leche, hielo · dulce a tu gusto</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Té de Manzanilla</span><span class="item-price">$35</span></div>
+        <p class="drink-desc">Flor seca, relajante y digestiva · ideal después de la termal</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Té de Jengibre con Limón</span><span class="item-price">$40</span></div>
+        <p class="drink-desc">Jengibre fresco, limón, miel de abeja · antiinflamatorio y reconfortante</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Té de Hierbabuena</span><span class="item-price">$35</span></div>
+        <p class="drink-desc">Hierbabuena fresca o seca · digestivo y refrescante</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Té Verde</span><span class="item-price">$38</span></div>
+        <p class="drink-desc">Antioxidante, ligero · con limón y miel opcional</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Té de Jamaica con Canela</span><span class="item-price">$38</span></div>
+        <p class="drink-desc">Jamaica seca, rama de canela, pizca de piloncillo · caliente y aromático</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Té Chai de Especias</span><span class="item-price">$50</span></div>
+        <p class="drink-desc">Té negro, canela, cardamomo, clavo, jengibre, leche caliente · especiado y reconfortante</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Mocktails Tropicales — Sin Alcohol</div>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Virgin Maracuyá Sour</span><span class="item-price">$75</span></div>
+        <p class="drink-desc">Maracuyá fresco, limón, miel de agave, agua mineral, espuma · decorado con rodaja de maracuyá</p>
+        <span class="item-tag tag-popular">⭐ El más elegante</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Mango Habanero Spritz</span><span class="item-price">$75</span></div>
+        <p class="drink-desc">Mango natural, toque de habanero, limón, agua mineral · banderín de mango y tajín</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Piña Colada Virgen</span><span class="item-price">$70</span></div>
+        <p class="drink-desc">Piña fresca, crema de coco, hielo frappé · rodaja de piña y cereza</p>
+        <span class="item-tag tag-kids">👶 Kids también</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Mojito Tropical Virgen</span><span class="item-price">$70</span></div>
+        <p class="drink-desc">Menta, limón, azúcar mascabado, agua mineral, splash de mango · ramita de menta y lima</p>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Limonada de Coco</span><span class="item-price">$55</span></div>
+        <p class="drink-desc">Limón, agua de coco, menta, agua mineral · rodaja de limón y hoja de menta</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Tropical Sunrise</span><span class="item-price">$60</span></div>
+        <p class="drink-desc">Naranja, maracuyá, granadina, sprite · efecto degradado naranja-rojo · rodaja de naranja</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Pepino Frío</span><span class="item-price">$50</span></div>
+        <p class="drink-desc">Pepino, limón, miel de agave, agua mineral · sal al borde · palito de pepino</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+      <div class="drink-item">
+        <div class="item-header"><span class="drink-name">Sandía Splash</span><span class="item-price">$55</span></div>
+        <p class="drink-desc">Sandía natural, limón, agua mineral · tajín en el borde · triangulito de sandía</p>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ SNACKS ══════════════════ -->
+<section class="section" id="snacks">
+  <div class="section-header">
+    <span class="section-icon">🍟</span>
+    <h2 class="section-title">Para <em>Botanear</em></h2>
+    <p class="section-desc">Perfectos para compartir · Ideales al pie de alberca</p>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Entradas & Snacks</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Guacamole con Totopos</span><span class="item-price">$95</span></div>
+        <p class="item-desc">Aguacate maduro machacado al momento con jitomate, cebolla, chile serrano, cilantro y limón · cremoso, fresco y lleno de sabor · servido con totopos artesanales crujientes</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Papas a la Francesa</span><span class="item-price">$75</span></div>
+        <p class="item-desc">Papas doradas y crujientes por fuera, suaves por dentro · servidas con catsup, mayo de chipotle ahumada o aderezo ranch · el acompañamiento que siempre hace falta</p>
+        <span class="item-tag tag-kids">👶 Aptos para niños</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Elote en Vaso</span><span class="item-price">$65</span></div>
+        <p class="item-desc">Elote tierno desgranado en vaso, cubierto de crema, mayonesa, queso cotija desmoronado, chile en polvo y un generoso chorrito de limón · caliente, cremoso y completamente antojoso</p>
+        <span class="item-tag tag-popular">⭐ Siempre funciona</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Fruta con Chile y Limón</span><span class="item-price">$70</span></div>
+        <p class="item-desc">Sandía jugosa, pepino frío, jícama crujiente y mango de temporada en trozos · cubiertos de tajín, chamoy y mucho limón · fresco, colorido y perfecto para disfrutar al aire libre</p>
+        <span class="item-tag tag-veg">🌿 Vegano</span>
+        <span class="item-tag tag-kids">👶 Kids</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Camarones Empanizados (8 pzas)</span><span class="item-price">$155</span></div>
+        <p class="item-desc">Camarones grandes empanizados y fritos hasta quedar dorados y crujientes · servidos con salsa cocktail fresca y aderezo de chipotle ahumado para mojar · imposible comer solo uno</p>
+        <span class="item-tag tag-popular">⭐ Con la cerveza</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Cangrejos & Mariscos a la Mantequilla</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Cangrejos a la Mantequilla de Ajo (½ kg)</span><span class="item-price">$220</span></div>
+        <p class="item-desc">Cangrejos frescos bañados en mantequilla dorada con ajo, perejil, vino blanco y limón · servidos humeantes y aromáticos con pan artesanal para mojar en esa mantequilla que vale todo · el platillo que todos voltean a ver cuando pasa por la terraza</p>
+        <span class="item-tag tag-popular">⭐ El que todos voltean a ver</span>
+        <span class="item-tag tag-premium">✦ Botana premium</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Muelas de Cangrejo a la Mantequilla</span><span class="item-price">$195</span></div>
+        <p class="item-desc">Muelas de cangrejo generosas bañadas en mantequilla de ajo y hierbas aromáticas con limón · la opción más cómoda y deliciosa para disfrutar el sabor del cangrejo sin complicaciones</p>
+        <span class="item-tag tag-new">✦ Sin complicaciones</span>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Camarones a la Mantequilla (8 pzas)</span><span class="item-price">$165</span></div>
+        <p class="item-desc">Camarones grandes y jugosos salteados en mantequilla derretida con ajo dorado, chile de árbol y limón · sencillos, directos y extraordinariamente sabrosos</p>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="note-box">
+    <p>🌿 Todos nuestros jugos son naturales · Mariscos frescos cada día<br>
+    Precios en pesos mexicanos con IVA incluido · Propina no incluida · Menú sujeto a disponibilidad del día</p>
+  </div>
+</section>
+
+<!-- ══════════════════ CALDOS ══════════════════ -->
+<section class="section" id="caldos">
+  <div class="section-header">
+    <span class="section-icon">🍲</span>
+    <h2 class="section-title">Caldos para <em>el Frío</em></h2>
+    <p class="section-desc">Reconfortantes · Humeantes · Perfectos para los días frescos junto a la termal</p>
+  </div>
+
+  <div class="category">
+    <div class="category-label">Del Mar</div>
+    <div class="items-grid">
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Caldo 7 Mares</span><span class="item-price">$185</span></div>
+        <p class="item-desc">Caldo humeante y aromático cargado de camarón pelado, pulpo tierno, filete de pescado y almejas · profundo, especiado y reconfortante · servido con arroz, limón y tostadas · el abrazo más cálido en los días fríos</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Caldo de Camarón Estilo Sinaloa</span><span class="item-price">$155</span></div>
+        <p class="item-desc">Caldo rojo intenso de chile guajillo y jitomate asado, cargado de camarón pelado entero, papa y zanahoria · aromático, especiado y profundo · servido con limón fresco, cilantro y tortillas</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Caldo de Pescado al Chipotle</span><span class="item-price">$160</span></div>
+        <p class="item-desc">Filete de pescado blanco en un caldo ahumado y profundo de chipotle, con epazote fresco, jitomate y verduras de temporada · caldo con carácter, ahumado y lleno de personalidad</p>
+        <span class="item-tag tag-new">✦ Con carácter</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-label">De Tierra</div>
+    <div class="items-grid">
+      <div class="item">
+        <div class="item-header"><span class="item-name">Caldo de Res</span><span class="item-price">$150</span></div>
+        <p class="item-desc">Caldo oscuro y profundo con trozos de res tierna, papa, zanahoria, ejotes, calabaza, elote y col · cocinado lentamente hasta que todo queda perfectamente suave · servido con limón, cilantro y tortillas · el caldo más reconfortante de la carta</p>
+      </div>
+      <div class="item">
+        <div class="item-header"><span class="item-name">Caldo de Pollo</span><span class="item-price">$135</span></div>
+        <p class="item-desc">Piezas de pollo cocinadas lentamente en caldo dorado y aromático con verduras frescas de temporada, arroz y garbanzos · suave, reconfortante y lleno de sabor casero · servido con limón y tortillas</p>
+      </div>
+      <div class="item item-featured">
+        <div class="item-header"><span class="item-name">Caldo Tlalpeño</span><span class="item-price">$155</span></div>
+        <p class="item-desc">Caldo profundo y ahumado de pollo deshebrado con garbanzos tiernos, chile chipotle que le da ese fondo picante y ahumado inconfundible, calabaza, ejotes y zanahoria · coronado con una generosa capa de queso Oaxaca fundido que se derrite en el caldo caliente, tiras de tortilla crujientes y cilantro fresco · uno de los caldos más queridos de la cocina mexicana, aquí con todo el queso que merece</p>
+        <span class="item-tag tag-new">✦ Nuevo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="menu-footer">
+  <p>Manantial de Fuego · Valparaíso Aguas Termales · Tijuana, B.C. · Abierto todos los días 6:00 am – 8:30 pm</p>
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
